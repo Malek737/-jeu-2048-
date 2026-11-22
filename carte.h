@@ -7,9 +7,11 @@ class Carte {
 public:
     Carte();
     void afficher();
+    void remplir();
 private:
     int nb_cases_;
-    std::vector<int>grille;
+    std::vector<std::vector<int>> grille_;
+
 };
 
 

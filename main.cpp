@@ -2,5 +2,3 @@
 #include "carte.h"
 
 
-    return 0;
-}
