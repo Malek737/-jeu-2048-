@@ -10,7 +10,12 @@ Carte::Carte() : nb_cases_(16) {} ;
 void afficher( vector<vector<int>>& grille) {
     for (int i = 0; i < grille.size(); i++) {
         for (int j = 0; j < grille[i].size(); j++) {
-            cout << grille[i][j] << " ";
+            if(grille[i][j] == 0){
+                cout << "  ";
+            } else {
+                cout << grille[i][j];
+            }
+            
             if(j !=3){
             cout << "|";}
         }
