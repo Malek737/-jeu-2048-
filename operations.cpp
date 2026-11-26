@@ -2,7 +2,7 @@
 #include "operations.h"
 #include <ncurses.h>
 
-void operations::deplacer(vector<vector<int>>& grille, char direction) {
+void operations::deplacer(vector<vector<int>>& grille, int direction) {
     initscr();
     keypad(stdscr, TRUE); // active la détection des touches spéciales
     noecho();
@@ -42,8 +42,59 @@ void operations::fusionner(vector<vector<int>>& grille, int direction) {
             }
         }
     }
+    if (direction == 2) {
+        for (int col = 0; col < grille[0].size(); col++) {
+            for (int row = grille.size() - 2; row >= 0; row--) {
+                if (grille[row][col] != 0) {
+                    int curr = row;
+                    while (curr < grille.size() - 1 && grille[curr + 1][col] == 0) {
+                        grille[curr + 1][col] = grille[curr][col];
+                        grille[curr][col] = 0;
+                        curr++;
+                    }
+                    if (curr < grille.size() - 1 && grille[curr + 1][col] == grille[curr][col]) {
+                        grille[curr + 1][col] *= 2;
+                        grille[curr][col] = 0;
+                    }
+                }
+            }
+        }
+    }
+    if (direction == 3) {
+        for (int row = 0; row < grille.size(); row++) {
+            for (int col = 1; col < grille[row].size(); col++) {
+                if (grille[row][col] != 0) {
+                    int curr = col;
+                    while (curr > 0 && grille[row][curr - 1] == 0) {
+                        grille[row][curr - 1] = grille[row][curr];
+                        grille[row][curr] = 0;
+                        curr--;
+                    }
+                    if (curr > 0 && grille[row][curr - 1] == grille[row][curr]) {
+                        grille[row][curr - 1] *= 2;
+                        grille[row][curr] = 0;
+                    }
+                }
+            }
+        }
+    }
+    if (direction == 4) {
+        for (int row = 0; row < grille.size(); row++) {
+            for (int col = grille[row].size() - 2; col >= 0; col--) {
+                if (grille[row][col] != 0) {
+                    int curr = col;
+                    while (curr < grille[row].size() - 1 && grille[row][curr + 1] == 0) {
+                        grille[row][curr + 1] = grille[row][curr];
+                        grille[row][curr] = 0;
+                        curr++;
+                    }
+                    if (curr < grille[row].size() - 1 && grille[row][curr + 1] == grille[row][curr]) {
+                        grille[row][curr + 1] *= 2;
+                        grille[row][curr] = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-void operations::jouer(vector<vector<int>>& grille) {
-
-}

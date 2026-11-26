@@ -25,7 +25,7 @@ void afficher( vector<vector<int>>& grille) {
 }
    
 
- void Carte::remplir() {
+ void Carte::remplir(std::vector<std::vector<int>>& grille_) {
     srand(time(0));
     int a = (rand() % 2 == 0) ? 2 : 4;
     int b = (rand() % 2 == 0) ? 2 : 4;

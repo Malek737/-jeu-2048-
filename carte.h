@@ -6,8 +6,8 @@
 class Carte {
 public:
     Carte();
-    void afficher();
-    void remplir();
+    void afficher(const std::vector<std::vector<int>>& grille);
+    void remplir(std::vector<std::vector<int>>& grille);
 private:
     int nb_cases_;
     std::vector<std::vector<int>> grille_;
