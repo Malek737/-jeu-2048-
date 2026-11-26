@@ -1,14 +1,49 @@
 #include <iostream>
 #include "operations.h"
+#include <ncurses.h>
 
 void operations::deplacer(vector<vector<int>>& grille, char direction) {
-    // Implémentation de la fonction de déplacement
+    initscr();
+    keypad(stdscr, TRUE); // active la détection des touches spéciales
+    noecho();
+    curs_set(0);
+     int direction = 0; // 0=aucune, 1=haut, 2=bas, 3=gauche, 4=droite
+     int c; /* verifie si la  case  a coté  est vide  pour le  déplacer 
+     */
+    while ((c = getch()) != 'x') {
+        
+        switch (c) {
+            case KEY_UP:    direction = 1; break;
+            case KEY_DOWN:  direction = 2; break;
+            case KEY_LEFT:  direction = 3; break;
+            case KEY_RIGHT: direction = 4; break;
+        }
+         /*refresh();   va voir  avec l implementation du case  aprés refresh */
+    }
+    endwin();
 }
 
-void operations::fusionner(vector<vector<int>>& grille, char direction) {
-    // Implémentation de la fonction de fusion
+void operations::fusionner(vector<vector<int>>& grille, int direction) {
+    if (direction == 1) {
+        for (int col = 0; col < grille[0].size(); col++) {
+            for (int row = 1; row < grille.size(); row++) {
+                if (grille[row][col] != 0) {
+                    int curr = row;
+                    while (curr > 0 && grille[curr - 1][col] == 0) {
+                        grille[curr - 1][col] = grille[curr][col];
+                        grille[curr][col] = 0;
+                        curr--;
+                    }
+                    if (curr > 0 && grille[curr - 1][col] == grille[curr][col]) {
+                        grille[curr - 1][col] *= 2;
+                        grille[curr][col] = 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void operations::jouer(vector<vector<int>>& grille) {
-    // Implémentation de la fonction de jeu
+
 }
